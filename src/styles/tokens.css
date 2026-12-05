@@ -1,0 +1,60 @@
+/* Hệ thống token thiết kế Pop Neo-Brutalist cho Stack Breaker */
+
+:root {
+  /* Bảng màu nền và chữ chính */
+  --color-canvas: #e9d5ff;
+  --color-paper: #fffdf7;
+  --color-surface-pink: #ffe4e6;
+  --color-surface-muted: #f3e8ff;
+  --color-ink: #0b0a10;
+  --color-ink-muted: #3a3447;
+
+  /* Bảng màu nhấn rực rỡ cho bài và trạng thái */
+  --color-accent-pink: #ff70a6;
+  --color-accent-lime: #c4f538;
+  --color-accent-yellow: #ffd166;
+  --color-accent-cyan: #70d6ff;
+  --color-accent-ink: #0b0a10;
+  --color-danger: #ff5964;
+
+  /* Màu hệ thống cho focus và đường viền */
+  --color-focus: #0b0a10;
+  --color-rule: #0b0a10;
+
+  /* Bảng màu pixel-art cho nhân vật và quái vật trên canvas */
+  --color-pixel-white: #fffdf7;
+  --color-pixel-violet: #9b5de5;
+  --color-pixel-orange: #ff9f1c;
+  --color-pixel-red: #ff4d6d;
+  --color-pixel-teal: #00bbf9;
+
+  /* Bóng đổ cứng đặc trưng Neo-Brutalist */
+  --shadow-brutal-sm: 3px 3px 0 0 var(--color-ink);
+  --shadow-brutal: 4px 4px 0 0 var(--color-ink);
+  --shadow-brutal-lg: 6px 6px 0 0 var(--color-ink);
+  --shadow-brutal-press: 0 0 0 0 var(--color-ink);
+
+  /* Bo góc và độ dày viền */
+  --radius-card: 18px;
+  --radius-pill: 9999px;
+  --border-thick: 3px;
+
+  /* Thang khoảng cách chuẩn */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.25rem;
+  --space-6: 1.5rem;
+  --space-7: 2rem;
+  --space-8: 2.5rem;
+
+  /* Thời lượng chuyển động vi mô */
+  --dur-micro: 130ms;
+  --dur-short: 220ms;
+
+  /* Kiểu chữ hiển thị, nội dung và số liệu */
+  --font-display: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --font-body: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+}

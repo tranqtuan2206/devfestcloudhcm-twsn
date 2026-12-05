@@ -1,0 +1,292 @@
+/* Hallmark · shape: app screen · genre: playful · theme: custom (pop-neo-brutalism) · posture: full-palette · v2.0.0 */
+/* Hallmark · pre-emit critique: P5 H5 E5 S5 R4 V5 · weakest: R, kept polka-dot substrate and multi-hue card coding for combat clarity; cut decorative clutter */
+@import "./styles/tokens.css";
+@import "tailwindcss";
+
+/* Ánh xạ token vào Tailwind v4 để dùng trực tiếp các lớp tiện ích */
+@theme inline {
+  --color-canvas: var(--color-canvas);
+  --color-paper: var(--color-paper);
+  --color-surface-pink: var(--color-surface-pink);
+  --color-surface-muted: var(--color-surface-muted);
+  --color-ink: var(--color-ink);
+  --color-ink-muted: var(--color-ink-muted);
+  --color-accent-pink: var(--color-accent-pink);
+  --color-accent-lime: var(--color-accent-lime);
+  --color-accent-yellow: var(--color-accent-yellow);
+  --color-accent-cyan: var(--color-accent-cyan);
+  --color-accent-ink: var(--color-accent-ink);
+  --color-danger: var(--color-danger);
+  --color-focus: var(--color-focus);
+  --color-rule: var(--color-rule);
+
+  --font-display: var(--font-display);
+  --font-body: var(--font-body);
+  --font-mono: var(--font-mono);
+}
+
+/* Thiết lập nền gốc, cuộn ngang an toàn và màu chọn chữ */
+html,
+body {
+  overflow-x: clip;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  background-color: var(--color-canvas);
+  color: var(--color-ink);
+  font-family: var(--font-body);
+  caret-color: var(--color-ink);
+  scrollbar-color: var(--color-ink) var(--color-paper);
+}
+
+::selection {
+  background-color: var(--color-accent-yellow);
+  color: var(--color-ink);
+}
+
+/* Nền chấm bi polka-dot đặc trưng Pop Neo-Brutalist */
+.bg-polka-canvas {
+  background-color: var(--color-canvas);
+  background-image: radial-gradient(var(--color-ink) 1.4px, transparent 1.4px);
+  background-size: 22px 22px;
+}
+
+/* Nền giấy kem có lưới nhẹ cho khu vực bản đồ hoặc chiến trường */
+.bg-paper-dots {
+  background-color: var(--color-paper);
+  background-image: radial-gradient(var(--color-surface-muted) 2px, transparent 2px);
+  background-size: 18px 18px;
+}
+
+/* Tiêu đề hiển thị cân đối và không tràn dòng */
+h1,
+h2,
+.display-head {
+  font-family: var(--font-display);
+  overflow-wrap: break-word;
+  min-width: 0;
+  text-wrap: balance;
+}
+
+/* Nhãn nút không bị xuống dòng và có viền focus tức thì */
+button,
+[role="button"],
+a {
+  outline: none;
+}
+
+button:focus-visible,
+[role="button"]:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible {
+  outline: 3px solid var(--color-focus);
+  outline-offset: 3px;
+}
+
+/* Bề mặt thẻ bài và nút bấm Neo-Brutalist có độ nổi vật lý */
+.nb-card {
+  border: var(--border-thick) solid var(--color-ink);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-brutal);
+  background-color: var(--color-paper);
+  transition-property: transform, box-shadow;
+  transition-duration: var(--dur-micro);
+  transition-timing-function: cubic-bezier(0.2, 0.9, 0.3, 1);
+}
+
+.nb-card-interactive {
+  border: var(--border-thick) solid var(--color-ink);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-brutal);
+  background-color: var(--color-paper);
+  transition-property: transform, box-shadow;
+  transition-duration: var(--dur-micro);
+  transition-timing-function: cubic-bezier(0.2, 0.9, 0.3, 1);
+}
+
+.nb-card-interactive:hover:not(:disabled) {
+  transform: translate(-2px, -2px);
+  box-shadow: var(--shadow-brutal-lg);
+}
+
+.nb-card-interactive:active:not(:disabled) {
+  transform: translate(4px, 4px);
+  box-shadow: var(--shadow-brutal-press);
+}
+
+.nb-card-interactive:disabled {
+  opacity: 0.52;
+  cursor: not-allowed;
+}
+
+/* Nút viên thuốc Neo-Brutalist */
+.nb-pill-btn {
+  border: var(--border-thick) solid var(--color-ink);
+  border-radius: var(--radius-pill);
+  box-shadow: var(--shadow-brutal);
+  white-space: nowrap;
+  transition-property: transform, box-shadow;
+  transition-duration: var(--dur-micro);
+  transition-timing-function: cubic-bezier(0.2, 0.9, 0.3, 1);
+}
+
+.nb-pill-btn:hover:not(:disabled) {
+  transform: translate(-2px, -2px);
+  box-shadow: var(--shadow-brutal-lg);
+}
+
+.nb-pill-btn:active:not(:disabled) {
+  transform: translate(4px, 4px);
+  box-shadow: var(--shadow-brutal-press);
+}
+
+.nb-pill-btn:disabled {
+  opacity: 0.48;
+  cursor: not-allowed;
+}
+
+/* Nút nhỏ gọn cho HUD và các nút phụ */
+.nb-chip-btn {
+  border: var(--border-thick) solid var(--color-ink);
+  border-radius: var(--radius-pill);
+  box-shadow: var(--shadow-brutal-sm);
+  white-space: nowrap;
+  transition-property: transform, box-shadow;
+  transition-duration: var(--dur-micro);
+  transition-timing-function: cubic-bezier(0.2, 0.9, 0.3, 1);
+}
+
+.nb-chip-btn:hover:not(:disabled) {
+  transform: translate(-1px, -1px);
+  box-shadow: var(--shadow-brutal);
+}
+
+.nb-chip-btn:active:not(:disabled) {
+  transform: translate(3px, 3px);
+  box-shadow: var(--shadow-brutal-press);
+}
+
+.nb-chip-btn:disabled {
+  opacity: 0.48;
+  cursor: not-allowed;
+}
+
+/* Thanh máu co giãn bằng transform scaleX (tuyệt đối không animate width) */
+.hp-bar-track {
+  border: var(--border-thick) solid var(--color-ink);
+  border-radius: var(--radius-pill);
+  background-color: var(--color-paper);
+  overflow: hidden;
+}
+
+.hp-bar-fill {
+  height: 100%;
+  width: 100%;
+  transform-origin: left center;
+  transition-property: transform;
+  transition-duration: var(--dur-short);
+  transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Đổ bóng cứng tĩnh cho huy hiệu và nhãn */
+.nb-badge {
+  border: var(--border-thick) solid var(--color-ink);
+  border-radius: var(--radius-pill);
+  box-shadow: var(--shadow-brutal-sm);
+}
+
+/* Ảnh pixel sắc nét không bị làm mờ */
+.pixel-canvas {
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+}
+
+/* Hiệu ứng chiến đấu chỉ dùng transform và opacity */
+@keyframes combat-hit-shake {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  25% {
+    transform: translate3d(-6px, -2px, 0);
+  }
+  55% {
+    transform: translate3d(6px, 2px, 0);
+  }
+  80% {
+    transform: translate3d(-3px, 0, 0);
+  }
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes combat-lunge {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  40% {
+    transform: translate3d(14px, -4px, 0);
+  }
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes fx-float-pop {
+  0% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(0.9);
+  }
+  30% {
+    opacity: 1;
+    transform: translate3d(0, -14px, 0) scale(1.06);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(0, -34px, 0) scale(0.95);
+  }
+}
+
+.anim-hit {
+  animation: combat-hit-shake 260ms ease-out;
+}
+
+.anim-lunge {
+  animation: combat-lunge 240ms ease-out;
+}
+
+.anim-fx-pop {
+  animation: fx-float-pop 850ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Hỗ trợ tooltip truy cập cho di vật khi hover hoặc focus */
+.relic-tooltip {
+  opacity: 0;
+  pointer-events: none;
+  transition-property: opacity;
+  transition-duration: var(--dur-micro);
+}
+
+.relic-trigger:hover .relic-tooltip {
+  opacity: 1;
+  transition-delay: 800ms;
+}
+
+.relic-trigger:focus-visible .relic-tooltip,
+.relic-trigger:focus-within .relic-tooltip {
+  opacity: 1;
+  transition-delay: 0ms;
+}
+
+/* Tắt toàn bộ chuyển động khi người dùng bật chế độ giảm chuyển động */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
